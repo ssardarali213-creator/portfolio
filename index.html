@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sardar | Student Portfolio</title>
+  <style>
+/* Colors: change these to make your own theme */
+:root { --bg: #f3f7fb; --card: #ffffff; --text: #17263a; --main: #2447b5; }
+body.dark { --bg: #101a2b; --card: #1a273d; --text: #e8eef8; --main: #8fb0ff; }
+
+html { scroll-behavior: smooth; }
+body { font-family: "Segoe UI", Arial, sans-serif; max-width: 720px; margin: auto; padding: 16px; line-height: 1.6; background: var(--bg); color: var(--text); transition: background .3s; }
+header { background: linear-gradient(135deg, #17307a, #2f6fd0); color: white; padding: 24px; border-radius: 16px; }
+header h1 { font-size: 2.6rem; margin: 0; }
+header a { color: white; margin-right: 12px; }
+h2 { color: var(--main); margin: 0 0 8px; }
+section { background: var(--card); padding: 20px 24px; margin-top: 20px; border-radius: 12px; }
+a { color: var(--main); }
+input, textarea { width: 100%; box-sizing: border-box; padding: 10px; font: inherit; border: 1px solid #8a9bb5; border-radius: 8px; background: var(--card); color: var(--text); }
+button { padding: 10px 18px; border: 0; border-radius: 8px; background: #2447b5; color: white; cursor: pointer; }
+button:hover { background: #17307a; }
+#themeBtn { float: right; background: white; color: #17307a; }
+</style>
+</head>
+<body>
+  <header>
+    <button type="button" id="themeBtn">Dark mode</button>
+    <h1>Sardar</h1>
+    <p>I am a <span id="typing">student</span></p>
+    <p>
+      <a href="#about">About</a> |
+      <a href="#skills">Skills</a> |
+      <a href="#projects">Projects</a> |
+      <a href="#contact">Contact</a>
+    </p>
+  </header>
+
+  <!-- 2. About -->
+  <section>
+  <h2 id="about">About me</h2>
+  <p>I am a student learning web development and C++. I enjoy building small projects and improving step by step.</p>
+
+  </section>
+
+  <!-- 3. Skills -->
+  <section>
+  <h2 id="skills">Skills</h2>
+  <ul>
+    <li>HTML (beginner)</li>
+    <li>C++ basics: variables, operators, loops</li>
+  </ul>
+
+  </section>
+
+  
+  <section>
+  <h2 id="projects">Projects</h2>
+  <h3>My portfolio website</h3>
+  <p>A one-page website made with HTML, with links and a contact form.</p>
+  <p><a href="https://github.com/" target="_blank" rel="noopener">Visit GitHub</a> (change this to your own profile link)</p>
+
+  </section>
+
+  
+  <section>
+  <h2 id="contact">Contact me</h2>
+  <!-- This is a practice form. JavaScript shows a message but does not send data. -->
+  <form action="https://formspree.io/f/xwlbwrkg" method="POST" enctype="multipart/form-data">
+    <p>
+      <label for="name">Your name</label>
+      <input type="text" id="name" name="name" required>
+    </p>
+    <p>
+      <label for="email">Your email</label>
+      <input type="email" id="email" name="email" required>
+    </p>
+    <p>
+      <label for="message">Message</label>
+      <textarea id="message" name="message" rows="4" required></textarea>
+    </p>
+    <p>
+      <label for="file">Add a file (PDF only)</label>
+      <input type="file" id="file" name="file" accept=".pdf">
+    </p>
+    <p id="fileName"></p>
+    <button type="submit">Send message</button>
+    <p id="status" role="status"></p>
+  </form>
+  </section>
+
+  <script>
+// 1. Dark mode button
+const themeBtn = document.getElementById("themeBtn");
+themeBtn.addEventListener("click", function () {
+  document.body.classList.toggle("dark");
+  const isDark = document.body.classList.contains("dark");
+  themeBtn.textContent = isDark ? "Light mode" : "Dark mode";
+});
+
+// 2. Typing effect
+const typing = document.getElementById("typing");
+const words = ["student", "C++ learner", "web developer in training"];
+let wordIndex = 0;
+let letterIndex = 0;
+
+function type() {
+  const word = words[wordIndex];
+  letterIndex++;
+  typing.textContent = word.slice(0, letterIndex);
+
+  if (letterIndex < word.length) {
+    setTimeout(type, 100);               // next letter
+  } else {
+    wordIndex = (wordIndex + 1) % words.length;
+    letterIndex = 0;
+    setTimeout(type, 1500);              // next word
+  }
+}
+type();
+
+
+const fileInput = document.getElementById("file");
+const fileName = document.getElementById("fileName");
+fileInput.addEventListener("change", function () {
+  fileName.textContent = fileInput.files.length ? "Selected: " + fileInput.files[0].name : "";
+});
+
+
+const form = document.getElementById("contactForm");
+form.addEventListener("submit", function (event) {
+  event.preventDefault();                
+  const name = document.getElementById("name").value.trim();
+  document.getElementById("status").textContent =
+    "Thank you " + name + "! This is a practice form, so nothing was sent.";
+  form.reset();
+  fileName.textContent = "";
+});
+</script>
+</body>
+</html>

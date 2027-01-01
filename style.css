@@ -1,0 +1,7 @@
+
+    body { font-family: Arial, sans-serif; max-width: 700px; margin: auto; padding: 20px; line-height: 1.6; color: #1c2733; background: #ffffff; }
+    header { border-bottom: 4px solid #0b6e69; }
+    h2 { color: #0b6e69; margin-top: 32px; }
+    a { color: #0b5cad; }
+    input, textarea { width: 100%; padding: 8px; box-sizing: border-box; font: inherit; }
+    button { padding: 10px 20px; background: #0b6e69; color: white; border: 0; border-radius: 4px; cursor: pointer; }
